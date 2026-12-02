@@ -586,7 +586,7 @@
           <div class="codm-uidrow"><span>UID</span><strong class="codm-uid">7247073684504969217</strong><button class="codm-copy" id="copyCodmUid" type="button">Copy UID</button></div>
         </div>
       </div>
-      <div class="codm-loadout-head"><h3>KRM-262 · Glorious Blaze</h3><span>MP and BR · Glorious Blaze</span></div>
+      <div class="codm-loadout-head"><h3>KRM-262 · Glorious Blaze</h3><span>MP · Glorious Blaze / BR · Diamond Camo</span></div>
       <div class="codm-loadouts">
         <article class="codm-build">
           <div class="codm-buildtop"><span class="codm-mode">MP BUILD</span><span class="codm-diamond">◆ GLORIOUS BLAZE</span></div>
@@ -597,22 +597,22 @@
             <li><span>Barrel</span><strong>RTC Light Extended Barrel</strong></li>
             <li><span>Stock</span><strong>No Stock</strong></li>
             <li><span>Perk</span><strong>Speed Up Kill</strong></li>
-            <li><span>Laser</span><strong>MIP Laser 5mW</strong></li>
+            <li><span>Laser</span><strong>RTC Laser 1mW</strong></li>
           </ul>
-          <button class="codm-copy-build" type="button" data-copy-target="krmMpAttachments" data-mode="MP">Copy MP attachments</button>
+          <button class="codm-copy-build" type="button" data-copy-target="krmMpAttachments" data-mode="MP" data-weapon="KRM-262" data-skin="Glorious Blaze">Copy MP attachments</button>
         </article>
         <article class="codm-build br">
-          <div class="codm-buildtop"><span class="codm-mode">BR BUILD</span><span class="codm-diamond">◆ GLORIOUS BLAZE</span></div>
-          <h4 class="codm-weapon">KRM-262</h4><div class="codm-skin">Glorious Blaze · Battle Royale</div>
-          <figure class="codm-screenshot"><img src="assets/Screenshot_20261123-165002.jpg" alt="KRM-262 Glorious Blaze Battle Royale gunsmith screenshot" loading="lazy"><figcaption>Glorious Blaze · Battle Royale gunsmith</figcaption></figure>
+          <div class="codm-buildtop"><span class="codm-mode">BR BUILD</span><span class="codm-diamond">◆ DIAMOND CAMO</span></div>
+          <h4 class="codm-weapon">KRM-262</h4><div class="codm-skin">Diamond Camo · Battle Royale</div>
+          <figure class="codm-screenshot"><img src="assets/Screenshot_20261123-165002.jpg" alt="KRM-262 Diamond Camo Battle Royale gunsmith build screenshot" loading="lazy"><figcaption>Diamond Camo · Battle Royale gunsmith</figcaption></figure>
           <ul class="codm-attachments" id="krmBrAttachments">
             <li><span>Muzzle</span><strong>Choke</strong></li>
             <li><span>Barrel</span><strong>RTC Light Extended Barrel</strong></li>
-            <li><span>Stock</span><strong>No Stock</strong></li>
+            <li><span>Stock</span><strong>MIP Stalker Stock</strong></li>
             <li><span>Laser</span><strong>MIP Laser 5mW</strong></li>
-            <li><span>Rear Grip</span><strong>Stippled Grip Tape</strong></li>
+            <li><span>Rear Grip</span><strong>Granulated Grip Tape</strong></li>
           </ul>
-          <button class="codm-copy-build" type="button" data-copy-target="krmBrAttachments" data-mode="BR">Copy BR attachments</button>
+          <button class="codm-copy-build" type="button" data-copy-target="krmBrAttachments" data-mode="BR" data-weapon="KRM-262" data-skin="Diamond Camo">Copy BR attachments</button>
         </article>
       </div>
       <div class="codm-loadout-head"><h3>MP BUILD</h3><span>10 multiplayer weapon builds · tap an image to zoom</span></div>
@@ -1083,7 +1083,7 @@
         const weapon = button.dataset.weapon || "KRM-262";
         const skin = button.dataset.skin ? " · " + button.dataset.skin : "";
         const mode = button.dataset.mode || "BR";
-        const content = weapon + skin + " · " + mode + " build\\n" + lines.join("\\n");
+        const content = weapon + skin + " · " + mode + " build\n" + lines.join("\n");
         const originalLabel = button.textContent;
         try {
           await navigator.clipboard.writeText(content);
