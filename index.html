@@ -86,6 +86,17 @@
     .app-bottom { display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:13px; font-weight:650; }
     .app-arrow { color:#8293bd; font-size:17px; }
     .quick-notes-block { grid-column:1 / -1; width:100%; min-width:0; margin:0 0 30px; }
+    .back-to-top {
+      position:fixed; right:16px; bottom:calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index:8000; display:none; align-items:center; gap:7px;
+      padding:10px 13px; border:1px solid rgba(169,184,255,.28); border-radius:999px;
+      background:rgba(15,24,43,.9); color:#eef2ff; font:inherit; font-size:12px; font-weight:750;
+      box-shadow:0 8px 24px rgba(0,0,0,.28); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+      cursor:pointer; -webkit-tap-highlight-color:transparent;
+    }
+    .back-to-top.is-visible { display:inline-flex; }
+    .back-to-top:focus-visible { outline:2px solid #aebfff; outline-offset:3px; }
+    @media (max-width:560px) { .back-to-top { right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); } }
     .notes-toggle { padding:8px 12px; border:1px solid rgba(169,184,255,.22); border-radius:11px; background:rgba(151,171,255,.1); color:#eaf0ff; font:inherit; font-size:12px; font-weight:700; cursor:pointer; }
     .notes-toggle:focus-visible { outline:2px solid #aebfff; outline-offset:3px; }
     .notes-panel { padding:20px; border:1px solid rgba(180,198,245,.2); border-radius:22px; background:linear-gradient(145deg,rgba(35,48,76,.68),rgba(12,21,38,.76)); box-shadow:0 16px 42px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.12); -webkit-backdrop-filter:blur(20px) saturate(140%); backdrop-filter:blur(20px) saturate(140%); }
@@ -586,7 +597,7 @@
           <div class="codm-uidrow"><span>UID</span><strong class="codm-uid">7247073684504969217</strong><button class="codm-copy" id="copyCodmUid" type="button">Copy UID</button></div>
         </div>
       </div>
-      <div class="codm-loadout-head"><h3>KRM-262 · Glorious Blaze</h3><span>MP · Glorious Blaze / BR · Diamond Camo</span></div>
+      <div class="codm-loadout-head"><h3>KRM-262 · Glorious Blaze</h3><span>MP and BR · Glorious Blaze</span></div>
       <div class="codm-loadouts">
         <article class="codm-build">
           <div class="codm-buildtop"><span class="codm-mode">MP BUILD</span><span class="codm-diamond">◆ GLORIOUS BLAZE</span></div>
@@ -597,22 +608,22 @@
             <li><span>Barrel</span><strong>RTC Light Extended Barrel</strong></li>
             <li><span>Stock</span><strong>No Stock</strong></li>
             <li><span>Perk</span><strong>Speed Up Kill</strong></li>
-            <li><span>Laser</span><strong>RTC Laser 1mW</strong></li>
+            <li><span>Laser</span><strong>MIP Laser 5mW</strong></li>
           </ul>
-          <button class="codm-copy-build" type="button" data-copy-target="krmMpAttachments" data-mode="MP" data-weapon="KRM-262" data-skin="Glorious Blaze">Copy MP attachments</button>
+          <button class="codm-copy-build" type="button" data-copy-target="krmMpAttachments" data-mode="MP">Copy MP attachments</button>
         </article>
         <article class="codm-build br">
-          <div class="codm-buildtop"><span class="codm-mode">BR BUILD</span><span class="codm-diamond">◆ DIAMOND CAMO</span></div>
-          <h4 class="codm-weapon">KRM-262</h4><div class="codm-skin">Diamond Camo · Battle Royale</div>
-          <figure class="codm-screenshot"><img src="assets/Screenshot_20261123-165002.jpg" alt="KRM-262 Diamond Camo Battle Royale gunsmith build screenshot" loading="lazy"><figcaption>Diamond Camo · Battle Royale gunsmith</figcaption></figure>
+          <div class="codm-buildtop"><span class="codm-mode">BR BUILD</span><span class="codm-diamond">◆ GLORIOUS BLAZE</span></div>
+          <h4 class="codm-weapon">KRM-262</h4><div class="codm-skin">Glorious Blaze · Battle Royale</div>
+          <figure class="codm-screenshot"><img src="assets/Screenshot_20261123-165002.jpg" alt="KRM-262 Glorious Blaze Battle Royale gunsmith screenshot" loading="lazy"><figcaption>Glorious Blaze · Battle Royale gunsmith</figcaption></figure>
           <ul class="codm-attachments" id="krmBrAttachments">
             <li><span>Muzzle</span><strong>Choke</strong></li>
             <li><span>Barrel</span><strong>RTC Light Extended Barrel</strong></li>
-            <li><span>Stock</span><strong>MIP Stalker Stock</strong></li>
+            <li><span>Stock</span><strong>No Stock</strong></li>
             <li><span>Laser</span><strong>MIP Laser 5mW</strong></li>
-            <li><span>Rear Grip</span><strong>Granulated Grip Tape</strong></li>
+            <li><span>Rear Grip</span><strong>Stippled Grip Tape</strong></li>
           </ul>
-          <button class="codm-copy-build" type="button" data-copy-target="krmBrAttachments" data-mode="BR" data-weapon="KRM-262" data-skin="Diamond Camo">Copy BR attachments</button>
+          <button class="codm-copy-build" type="button" data-copy-target="krmBrAttachments" data-mode="BR">Copy BR attachments</button>
         </article>
       </div>
       <div class="codm-loadout-head"><h3>MP BUILD</h3><span>10 multiplayer weapon builds · tap an image to zoom</span></div>
@@ -862,6 +873,7 @@
     </section>
 
   </main>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑ Top</button>
   <script>
 
     // Choose rendering effects from device capability, not a specific phone model.
@@ -892,6 +904,21 @@
     }
     updateClock();
     setInterval(updateClock, 1000);
+
+    // Small mobile-friendly shortcut for the long dashboard and CODM profile page.
+    const backToTop = document.getElementById("backToTop");
+    function syncBackToTop() {
+      const visible = window.scrollY > 520;
+      backToTop.classList.toggle("is-visible", visible);
+      backToTop.tabIndex = visible ? 0 : -1;
+      backToTop.setAttribute("aria-hidden", String(!visible));
+    }
+    window.addEventListener("scroll", syncBackToTop, { passive: true });
+    backToTop.addEventListener("click", () => {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    syncBackToTop();
     // Quick launch search: filters app cards without changing their destinations.
     const appSearch = document.getElementById("appSearch");
     const clearSearch = document.getElementById("clearSearch");
@@ -1083,7 +1110,7 @@
         const weapon = button.dataset.weapon || "KRM-262";
         const skin = button.dataset.skin ? " · " + button.dataset.skin : "";
         const mode = button.dataset.mode || "BR";
-        const content = weapon + skin + " · " + mode + " build\n" + lines.join("\n");
+        const content = weapon + skin + " · " + mode + " build\\n" + lines.join("\\n");
         const originalLabel = button.textContent;
         try {
           await navigator.clipboard.writeText(content);
